@@ -201,11 +201,12 @@ def create_branch(repo_path: str, branch_name: str) -> str:
     if not branch_name:
         raise ValueError("Nome da branch não pode ser vazio.")
 
-    branch_name = branch_name.lower().replace(" ", "-")
+    branch_name = branch_name.replace(" ", "-")
 
     valid_prefixes = ("feature/", "bugfix/", "hotfix/", "release/")
 
-    if not branch_name.startswith(valid_prefixes):
+    # A comparação ignora a caixa só para reconhecer o prefixo; o nome fica como foi digitado.
+    if not branch_name.lower().startswith(valid_prefixes):
         branch_name = f"feature/{branch_name}"
 
     return run_git_command(repo_path, ["checkout", "-b", branch_name])

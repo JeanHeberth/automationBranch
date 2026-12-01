@@ -53,11 +53,13 @@ def test_get_remote_branches_filtra_ponteiro_e_origin(monkeypatch):
     [
         ("minha feature", "feature/minha-feature"),
         ("bugfix/login", "bugfix/login"),
-        ("Hotfix/Prod", "hotfix/prod"),
+        ("Hotfix/Prod", "Hotfix/Prod"),
+        ("MINHA FEATURE", "feature/MINHA-FEATURE"),
+        ("feature/ABC-123-Login", "feature/ABC-123-Login"),
         ("release/1.0", "release/1.0"),
     ],
 )
-def test_create_branch_normaliza_nome(monkeypatch, entrada, esperado):
+def test_create_branch_normaliza_nome_preservando_a_caixa(monkeypatch, entrada, esperado):
     capturado = {}
 
     def fake(repo_path, args, *a, **k):
